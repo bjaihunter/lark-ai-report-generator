@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 周报生成器</title>
+</head>
+
+<body>
+  <main class="main p-3 pt-4">
+    <h4 class="mb-3">📝 AI 周报生成器</h4>
+    <p class="text-muted small mb-3">从多维表格数据一键生成结构化周报，支持复制到飞书文档</p>
+
+    <div class="mb-3">
+      <label class="form-label">选择数据表</label>
+      <select id='tableSelect' class="form-select"></select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">选择汇总字段</label>
+      <div id="fieldList" class="border rounded p-2 small"></div>
+      <div class="form-text mt-1" id="fieldCount"></div>
+    </div>
+
+    <div class="d-flex gap-2 mb-3">
+      <button class="btn btn-primary" type="button" id="btnGenerate">⚡ 生成周报</button>
+      <button class="btn btn-outline-secondary" type="button" id="btnCopy" disabled>📋 复制</button>
+    </div>
+    <div class="form-text mb-2" id="copyHint"></div>
+
+    <pre id="output" class="border rounded p-3 bg-light small" style="white-space: pre-wrap; word-break: break-word;">选择数据表后点击「生成周报」</pre>
+
+    <hr />
+    <p class="text-muted small mb-0">💡 本插件读取当前表中数据生成 Markdown 周报，数据仅在前端处理，不会外传。</p>
+  </main>
+  <script type="module" src="/src/index.ts"></script>
+</body>
+
+</html>
